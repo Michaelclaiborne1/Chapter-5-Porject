@@ -1,20 +1,51 @@
 // Chapter 5 Porject.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
+
 #include <iostream>
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	int startingOrganisms;
+	double dailyIncrease;
+	int days;
+
+	// Get starting number of organisms
+	cout << " Enter the starting number of organisms: ";
+	cin >> startingOrganisms;
+	while (startingOrganisms < 2) {
+		cout << "Error: Starting number must be at least 2. Please try again: ";
+		cin >> startingOrganisms;
+	}
+
+	// Get daily population increase as a percentage
+	cout << "Enter the average daily populayion increase (as a percentage): ";
+	cin >> dailyIncrease;
+	while (dailyIncrease < 0) {
+		cout << "Error: Daily increase must not be negative. Please try again: ";
+		cin >> dailyIncrease;
+	}
+
+	// Get number of days 
+	cout << "Enter the number of days they will multiply: ";
+	cin >> days;
+	while (days < 1) {
+		cout << "Error: Number of days must be at least 1. Please try again: ";
+		cin >> days;
+	}
+
+	// Convert percentage to decimal
+	dailyIncrease = dailyIncrease / 100;
+
+	double population = startingOrganisms;
+
+	cout << "\nDay      Population\n";
+	cout << "-----------------------\n";
+
+	for (int day = 1; day <= days; day++) {
+		cout << day << "         " << static_cast<int>(population) << endl;
+		population += population * dailyIncrease;
+	}
+	return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

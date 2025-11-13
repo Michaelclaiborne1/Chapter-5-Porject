@@ -2,19 +2,38 @@
 //
 
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	srand(time(0)); // Seed the random number generator 
+
+	int randomNumber = rand() % 100 + 1; // Generate a random number between 1 and 100
+	int guess;
+	int guessCount = 0;
+
+	cout<<"I'm thinking of a number between 1 and 100." <<endl;
+
+	do {
+		cout << "Enter your guess:";
+		cin >> guess;
+
+		guessCount++;
+
+		if (guess > randomNumber) {
+			cout << "Too high, try again." << endl;
+		}
+		else if (guess < randomNumber) {
+			cout << "Too low , try again." <<endl;
+		}
+	} while (guess != randomNumber);
+	
+	cout << "\nCorrect! You guess the number!" << endl;
+	cout << "Total guesses: " << guessCount <<endl;
+	
+	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

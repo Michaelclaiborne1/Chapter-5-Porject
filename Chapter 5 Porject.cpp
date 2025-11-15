@@ -31,7 +31,7 @@ int main()
 	} while (guess != randomNumber);
 	
 	cout << "\nCorrect! You guess the number!" << endl;
-	cout << "Total guesses: " << guessCount <<endl;
+	cout << "Total guesses: " << guessCount <<endl; 
 	
 	return 0;
 }

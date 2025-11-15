@@ -2,19 +2,45 @@
 //
 
 #include <iostream>
+#include <string>
+using namespace std;
+
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    string townName;
+
+    //Population data taken directly from People.txt
+    int populationData[] = { 2000, 4000,5000,9000,14000,18000 };
+	int size = 6;
+
+		int year = 1900;   // Starting year
+		const int INTERVAL = 20; // 20- year intervals
+
+    // Ask user for the town name
+	cout << " Enter the name of the town: ";
+	getline(cin, townName);
+
+    //Display header 
+	cout << "\n" << townName << "Population Growth\n";
+	cout << "each * represents 1000 people\n";
+
+	//Loop through the population values 
+	for (int i = 0; i < size; i++)
+	{
+		cout << year << " ";
+		
+		int stars = populationData[i] / 1000;
+		
+		//Print asterisks for each 1000 people
+		for (int j=0; j < stars; j++)
+		{
+			cout << "*";
+		}
+		cout << endl;
+		year += INTERVAL; // Move to nect 20-year period 
+	}
+	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
